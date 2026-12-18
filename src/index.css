@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #0a101d;
+  --bg-gradient: radial-gradient(circle at 18% 12%, #17253e 0%, #0a101d 65%);
+  --card-bg: rgba(15, 24, 42, 0.92);
+  --card-elevated: rgba(22, 34, 58, 0.95);
+  --border-subtle: rgba(148, 163, 184, 0.22);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-warm: #fbbf24;
+  --accent-contrast: #082f49;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-page);
+  background-image: var(--bg-gradient);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dynamic Weather-Reactive Themes */
+[data-weather-theme='snow'] {
+  --bg-page: #0b1325;
+  --bg-gradient: radial-gradient(circle at 20% 10%, #1d3557 0%, #0b1325 70%);
+  --accent: #7dd3fc;
+  --accent-warm: #fde68a;
+}
+
+[data-weather-theme='frost'] {
+  --bg-page: #09121e;
+  --bg-gradient: radial-gradient(circle at 22% 10%, #16324f 0%, #09121e 68%);
+  --accent: #67e8f9;
+  --accent-warm: #f59e0b;
+}
+
+[data-weather-theme='mist'] {
+  --bg-page: #111827;
+  --bg-gradient: radial-gradient(circle at 25% 15%, #273349 0%, #111827 72%);
+  --accent: #a5b4fc;
+  --accent-warm: #fcd34d;
+}
+
+[data-weather-theme='rain'] {
+  --bg-page: #0a1420;
+  --bg-gradient: radial-gradient(circle at 18% 12%, #133b4c 0%, #0a1420 70%);
+  --accent: #38bdf8;
+  --accent-warm: #fb923c;
+}
+
+[data-weather-theme='wind'] {
+  --bg-page: #0c1424;
+  --bg-gradient: radial-gradient(circle at 18% 12%, #243b55 0%, #0c1424 72%);
+  --accent: #60a5fa;
+  --accent-warm: #fbbf24;
+}
+
+[data-weather-theme='calm'] {
+  --bg-page: #0b1221;
+  --bg-gradient: radial-gradient(circle at 18% 12%, #1a2c48 0%, #0b1221 70%);
+  --accent: #38bdf8;
+  --accent-warm: #fbbf24;
+}
+
+/* Chalet Hearth Mode ("chalet" / Konami code easter egg) */
+[data-chalet='true'] {
+  --bg-page: #160f0d;
+  --bg-gradient: radial-gradient(circle at 22% 10%, #3b2116 0%, #160f0d 72%);
+  --card-bg: rgba(34, 21, 16, 0.94);
+  --card-elevated: rgba(46, 28, 21, 0.96);
+  --border-subtle: rgba(251, 191, 36, 0.28);
+  --accent: #fbbf24;
+  --accent-warm: #f97316;
+}
+
+/* Carnet Alpin Editorial Paper Mode (footer toggle easter egg) */
+[data-carnet='true'] {
+  --bg-page: #f4efe6;
+  --bg-gradient: radial-gradient(circle at 18% 12%, #fdfaf3 0%, #ebe2d3 78%);
+  --card-bg: rgba(252, 249, 242, 0.96);
+  --card-elevated: rgba(247, 241, 230, 0.98);
+  --border-subtle: rgba(92, 72, 52, 0.2);
+  --text-primary: #1f2937;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --accent: #0369a1;
+  --accent-warm: #b45309;
+  --accent-contrast: #ffffff;
+}
+
+.snow-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+}
+
+.snow-card-elevated {
+  background: var(--card-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}

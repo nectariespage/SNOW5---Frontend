@@ -1,0 +1,53 @@
+=== SNOW5 PUBLIC/GEO SCHEMA SUMMARY ===
+
+[1] dem_meta.json:
+{
+  "width": 1800,
+  "height": 1500,
+  "lat_min": 44.855,
+  "lat_max": 45.845,
+  "lon_min": 25.155,
+  "lon_max": 26.345,
+  "physics_grid_h": 100,
+  "physics_grid_w": 120,
+  "elev_min_m": 71.9,
+  "elev_max_m": 2482.1,
+  "terrarium_zoom": 11,
+  "rgb_decode": "elev_m = -10000.0 + (R * 65536 + G * 256 + B) * 0.1",
+  "u16_decode": "elev_m = uint16_val * 0.1 - 500.0"
+}
+
+[2] Binary/Mask files:
+- /geo/dem_visual_u16.bin (little-endian uint16, 1800x1500)
+- /geo/dem_visual_rgb.png (1800x1500 Terrain-RGB)
+- /geo/landcover_mask.png (1200x1000 RGB: R=forest, G=meadow/rock/urban, B=water)
+
+[File] /geo/osm_roads_major.geojson | features=14551 | geom_types={'LineString': 14551}
+  Tag values (top 12): {"highway": ["secondary", "primary", "tertiary", "unclassified", "trunk", "primary_link", "trunk_link", "secondary_link", "motorway", "motorway_link", "tertiary_link"], "lanes": ["2", "1", "4", "3", "5", "6", "7"], "maxspeed": ["50", "30", "RO:urban", "90", "40", "70", "100", "60", "20", "80", "130", "RO:rural"], "surface": ["asphalt", "gravel", "dirt", "unpaved", "ground", "concrete", "compacted", "concrete:plates", "paved", "pebblestone", "metal", "fine_gravel"], "oneway": ["yes", "no", "alternating"], "name": ["Strada Principală", "Calea București", "Strada Mihai Viteazul", "Centura Brașov", "Strada 13 Decembrie", "Bulevardul Republicii", "Calea Domnească", "Strada Republicii", "Strada Hărmanului", "Calea Feldioarei", "Bulevardul Independenței", "Strada Lungă"], "ref": ["DN1", "DN1A", "DN71", "DN72", "DN1B", "DN73", "DN13E", "DN11", "DN1K", "DN73A", "DJ103", "DN13"], "bridge": ["yes", "viaduct", "collapsed"], "tunnel": ["yes", "building_passage"]}
+  Sample feature: {"type": "Feature", "properties": {"highway": "trunk_link", "lanes": "1", "maxspeed": "60", "surface": "asphalt", "oneway": "yes", "_osm_id": 4958537}, "geometry": {"type": "LineString", "coordinates": [[25.7509, 45.10464], [25.74935, 45.10527]]}}
+
+[File] /geo/osm_roads_local.geojson | features=54778 | geom_types={'LineString': 54778}
+  Tag values (top 12): {"highway": ["residential", "service", "track", "living_street"], "name": ["Strada Gării", "Strada Morii", "Strada Bisericii", "Strada Florilor", "Strada Mihai Eminescu", "Strada Primăverii", "Strada Școlii", "Strada Pădurii", "Strada Principală", "Strada Stadionului", "Strada Tudor Vladimirescu", "Strada Nicolae Iorga"], "surface": ["asphalt", "gravel", "ground", "dirt", "unpaved", "concrete", "cobblestone", "paved", "paving_stones", "compacted", "grass", "pebblestone"], "oneway": ["no", "yes"], "maxspeed": ["RO:urban", "50", "30", "20", "10", "40", "5", "15", "RO:rural", "25", "100", "RO:URBAN"], "tracktype": ["grade2", "grade3", "grade4", "grade5", "grade1"]}
+  Sample feature: {"type": "Feature", "properties": {"highway": "residential", "name": "Strada Maramureș", "surface": "asphalt", "oneway": "yes", "maxspeed": "50", "_osm_id": 4965076}, "geometry": {"type": "LineString", "coordinates": [[25.74114, 45.12234], [25.73777, 45.12124]]}}
+
+[File] /geo/osm_road_details.geojson | features=9515 | geom_types={'Point': 9515}
+  Tag values (top 12): {"highway": ["crossing", "stop", "give_way", "traffic_signals", "speed_camera"], "crossing": ["uncontrolled", "marked", "traffic_signals", "zebra", "unmarked", "uncontrolled;marked", "controlled"], "traffic_sign": ["city_limit", "maxspeed", "city_limit;maxspeed", "yes", "stop", "no overtaking"], "name": ["Rompetrol", "Petrom", "Poliția", "Lukoil", "Cameră Rovinietă", "MOL", "OMV", "Brașov", "Râșnov", "Ghimbav", "Poliție", "Teliu"], "maxspeed": ["50", "70", "30", "100", "90", "40", "40;90", "70;90", "80", "50;70", "60"], "amenity": ["fuel", "police"]}
+  Sample feature: {"type": "Feature", "properties": {"highway": "crossing", "crossing": "uncontrolled", "_osm_id": 32831154}, "geometry": {"type": "Point", "coordinates": [25.83347, 45.03189]}}
+
+[File] /geo/osm_railways.geojson | features=3272 | geom_types={'Point': 862, 'LineString': 2410}
+  Tag values (top 12): {"railway": ["rail", "level_crossing", "station", "halt", "narrow_gauge"], "name": ["300", "504", "500", "302", "200", "104", "404", "400", "403", "300;500;1000", "304", "306"], "electrified": ["no", "contact_line", "rail"], "usage": ["main", "industrial", "branch"]}
+  Sample feature: {"type": "Feature", "properties": {"railway": "level_crossing", "_osm_id": 116153586}, "geometry": {"type": "Point", "coordinates": [25.94035, 45.03404]}}
+
+[File] /geo/osm_water.geojson | features=1201 | geom_types={'LineString': 270, 'Polygon': 929, 'MultiPolygon': 2}
+  Tag values (top 12): {"waterway": ["river", "dam"], "name": ["Prahova", "Ialomița", "Râul Ilfov", "Teleajen", "Dumbrăvița", "Dâmbovița", "Râul Ocnița", "Cricov", "Bâsca Mare", "Doftana", "Covasna", "Zizin"], "natural": ["water"], "water": ["pond", "lake", "reservoir", "wastewater", "basin", "river", "oxbow", "stream_pool", "natural", "intermittent", "stream"]}
+  Sample feature: {"type": "Feature", "properties": {"waterway": "river", "name": "Prahova", "_osm_id": 13240036}, "geometry": {"type": "LineString", "coordinates": [[25.63843, 45.22572], [25.63932, 45.22512]]}}
+
+[File] /geo/osm_landcover.geojson | features=7626 | geom_types={'Polygon': 7622, 'MultiPolygon': 4}
+  Tag values (top 12): {"landuse": ["grass", "forest", "meadow", "residential", "industrial"], "name": ["Defrișări", "Defrișare", "Sinuhe Residence", "Pădurea Râfoveanca", "Galaxy Residence", "Rezervația Naturală Lempeș", "Poiana Stânii", "Oltina", "Cazacu", "Poiana Pietricica", "Grandis Residence", "Cartierul Domnitorilor"], "natural": ["wood", "grassland", "heath", "scrub", "bare_rock", "scree", "wetland"], "leaf_type": ["mixed", "needleleaved", "broadleaved"]}
+  Sample feature: {"type": "Feature", "properties": {"landuse": "industrial", "_osm_id": 23236830}, "geometry": {"type": "Polygon", "coordinates": [[[25.59849, 45.62919], [25.59881, 45.62878], [25.59973, 45.62909], [25.59938, 45.62953], "..."]]}}
+
+[File] /geo/osm_settlements_pois.geojson | features=1869 | geom_types={'Point': 1846, 'LineString': 23}
+  Tag values (top 12): {"place": ["village", "town", "hamlet", "city"], "name": ["Biserică", "Biserica Adormirea Maicii Domnului", "Biserica Ortodoxă", "Biserica Reformată", "Biserica Sfânta Treime", "Biserica", "Biserica Sfinții Arhangheli Mihail și Gavril", "biserica", "Biserica Sfântul Nicolae", "Biserica Romano-Catolică", "Biserica Sfinții Apostoli Petru și Pavel", "belvedere"], "amenity": ["place_of_worship", "monastery", "shelter", "restaurant", "fountain"], "religion": ["christian", "jewish", "muslim"], "tourism": ["viewpoint", "attraction", "alpine_hut", "place_of_worship"], "historic": ["castle", "church", "ruins", "monument", "building", "wayside_cross", "locomotive", "fortress", "city_gate", "synagogue", "archaeological_site", "fort"], "ele": ["1525", "960", "1600", "1563", "1035.000000", "1130", "1144", "980", "1665", "878", "1138", "1395"], "aerialway": ["chair_lift", "cable_car", "gondola"]}
+  Sample feature: {"type": "Feature", "properties": {"place": "town", "name": "Predeal", "_osm_id": 60012726}, "geometry": {"type": "Point", "coordinates": [25.57616, 45.50269]}}
+
+[File] /geo/osm_building_dots.json | count=267844 | format=[lon,lat,kind] | first_5=[[25.61659, 45.64072, 0], [25.59915, 45.62985, 0], [25.59815, 45.6437, 0], [25.59779, 45.64585, 1], [25.6091, 45.65946, 0]]

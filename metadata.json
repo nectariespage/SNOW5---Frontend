@@ -1,0 +1,6 @@
+{
+  "name": "Snow5 Next-Gen",
+  "description": "3D interactive Carpathian weather observatory and PWA for Prahova & Brașov, Romania.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

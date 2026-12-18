@@ -1,0 +1,15 @@
+{
+  "width": 1800,
+  "height": 1500,
+  "lat_min": 44.855,
+  "lat_max": 45.845,
+  "lon_min": 25.155,
+  "lon_max": 26.345,
+  "physics_grid_h": 100,
+  "physics_grid_w": 120,
+  "elev_min_m": 71.9,
+  "elev_max_m": 2482.1,
+  "terrarium_zoom": 11,
+  "rgb_decode": "elev_m = -10000.0 + (R * 65536 + G * 256 + B) * 0.1",
+  "u16_decode": "elev_m = uint16_val * 0.1 - 500.0"
+}
